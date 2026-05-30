@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Find Me an Apartment</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="controls-panel" aria-labelledby="brief-title">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">FM</span>
+          <div>
+            <h1 id="brief-title">Apartment Shortlist</h1>
+            <p>San Jose, 2 bedrooms, parking, fair split.</p>
+          </div>
+        </div>
+
+        <div class="brief-block">
+          <div class="brief-heading">Search Brief</div>
+          <label>
+            Max total rent
+            <output id="budgetOutput" for="budgetRange">$3,500</output>
+            <input id="budgetRange" type="range" min="2800" max="4200" step="50" value="3500">
+          </label>
+          <label>
+            My share target
+            <output id="shareOutput" for="shareRange">$1,800</output>
+            <input id="shareRange" type="range" min="1400" max="2200" step="25" value="1800">
+          </label>
+          <label class="check-row">
+            <input id="parkingRequired" type="checkbox" checked>
+            Parking required
+          </label>
+        </div>
+
+        <div class="brief-block">
+          <div class="brief-heading">Decision Style</div>
+          <div class="priority-list">
+            <span>1. Must work for both roommates</span>
+            <span>2. Explain the tradeoff fast</span>
+            <span>3. Hide detail until it matters</span>
+          </div>
+        </div>
+
+        <div class="summary-strip">
+          <strong id="savedCount">0 saved</strong>
+          <span id="matchSummary">Ranking sample listings</span>
+        </div>
+      </section>
+
+      <section class="results-panel" aria-labelledby="results-title">
+        <div class="results-header">
+          <div>
+            <h2 id="results-title">Best Matches First</h2>
+            <p id="resultsMeta">Placeholder data for shaping the product.</p>
+          </div>
+          <button id="resetButton" type="button">Reset</button>
+        </div>
+
+        <div id="cards" class="cards" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <template id="listingCardTemplate">
+      <article class="listing-card">
+        <div class="card-main">
+          <div class="score-badge"></div>
+          <div class="listing-copy">
+            <div class="listing-kicker"></div>
+            <h3></h3>
+            <p class="listing-address"></p>
+            <div class="facts-row"></div>
+          </div>
+          <button class="save-button" type="button" aria-pressed="false">Save</button>
+        </div>
+
+        <div class="reason-grid"></div>
+
+        <div class="split-row">
+          <div>
+            <span>Fair split</span>
+            <strong class="split-copy"></strong>
+          </div>
+          <div>
+            <span>Watch</span>
+            <strong class="tradeoff-copy"></strong>
+          </div>
+        </div>
+
+        <details>
+          <summary>More detail</summary>
+          <p class="detail-copy"></p>
+          <a class="source-link" href="#" target="_blank" rel="noreferrer">Open original listing</a>
+        </details>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
