@@ -68,4 +68,27 @@ Soft ranking:
 
 ## Local Prototype
 
-Open `index.html` in a browser. It has no build step and uses placeholder listings only.
+Run the local server:
+
+```bash
+npm run dev
+```
+
+Then open <http://127.0.0.1:4173/>. It has no build step and uses placeholder listings only.
+
+The local server is intentionally tiny: it uses Node's built-in HTTP server, serves files with no-cache headers, and tries the next port if `4173` is already busy. You can also set a specific port:
+
+```bash
+PORT=4200 npm run dev
+```
+
+## City Profiles
+
+San Jose is the first profile, not a hard-coded limit. The UI is organized around a city profile with:
+
+- default budget and move-in timing
+- local map anchors
+- profile notes
+- imported/manual listings tagged to that profile
+
+There is also a blank "New city template" profile to show how another city would plug into the same scoring and shortlist workflow.

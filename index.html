@@ -4,44 +4,76 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Find Me an Apartment</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20260530-2">
   </head>
   <body>
     <main class="app-shell">
-      <section class="controls-panel" aria-labelledby="brief-title">
+      <section class="brief-panel" aria-labelledby="brief-title">
         <div class="brand-row">
-          <span class="brand-mark" aria-hidden="true">FM</span>
+          <span class="brand-mark" aria-hidden="true">FA</span>
           <div>
-            <h1 id="brief-title">Apartment Shortlist</h1>
-            <p>San Jose, 2 bedrooms, parking, fair split.</p>
+            <p class="eyebrow">Roommate search</p>
+            <h1 id="brief-title">Find us the place we can actually agree on.</h1>
           </div>
         </div>
 
-        <div class="brief-block">
-          <div class="brief-heading">Search Brief</div>
+        <div class="brief-card">
+          <div class="brief-heading">Core Filters</div>
           <label>
-            Max total rent
-            <output id="budgetOutput" for="budgetRange">$3,500</output>
-            <input id="budgetRange" type="range" min="2800" max="4200" step="50" value="3500">
+            City profile
+            <select id="cityProfile"></select>
           </label>
           <label>
-            My share target
+            Max base rent
+            <output id="budgetOutput" for="budgetRange">$3,500</output>
+            <input id="budgetRange" type="range" min="3000" max="4300" step="50" value="3500">
+          </label>
+          <label>
+            My target share
             <output id="shareOutput" for="shareRange">$1,800</output>
             <input id="shareRange" type="range" min="1400" max="2200" step="25" value="1800">
           </label>
+          <label>
+            Ideal move-in
+            <input id="moveInDate" type="date" value="2026-07-06">
+          </label>
+          <div class="filter-mode-note">
+            <strong>Hard filters first.</strong>
+            <span>Then rank the places that survive by preferences and tradeoffs.</span>
+          </div>
+        </div>
+
+        <div class="brief-card">
+          <div class="brief-heading">What We Care About</div>
           <label class="check-row">
             <input id="parkingRequired" type="checkbox" checked>
-            Parking required
+            Parking is solved
+          </label>
+          <label class="check-row">
+            <input id="bathPreference" type="checkbox" checked>
+            Prefer 2 baths
+          </label>
+          <label class="check-row">
+            <input id="laundryPreference" type="checkbox" checked>
+            In-unit laundry
+          </label>
+          <label class="check-row">
+            <input id="downtownPreference" type="checkbox" checked>
+            Downtown energy matters
+          </label>
+          <label class="check-row">
+            <input id="trailPreference" type="checkbox">
+            Trail access matters
           </label>
         </div>
 
-        <div class="brief-block">
-          <div class="brief-heading">Decision Style</div>
-          <div class="priority-list">
-            <span>1. Must work for both roommates</span>
-            <span>2. Explain the tradeoff fast</span>
-            <span>3. Hide detail until it matters</span>
-          </div>
+        <div class="brief-card roommate-card">
+          <div class="brief-heading">From The Thread</div>
+          <p id="profileNotes">
+            Sean liked downtown energy, 2 bed / 2 bath, in-unit laundry, a July 6
+            start, parking clarity, and photos of the rooms more than generic
+            amenities.
+          </p>
         </div>
 
         <div class="summary-strip">
@@ -50,14 +82,52 @@
         </div>
       </section>
 
-      <section class="results-panel" aria-labelledby="results-title">
-        <div class="results-header">
+      <section class="workspace-panel" aria-labelledby="results-title">
+        <header class="workspace-header">
           <div>
-            <h2 id="results-title">Best Matches First</h2>
-            <p id="resultsMeta">Placeholder data for shaping the product.</p>
+            <p class="eyebrow">Decision Board</p>
+            <h2 id="results-title">Shortlist first, details when useful.</h2>
+            <p id="resultsMeta">Placeholder data shaped around the real San Jose search.</p>
           </div>
-          <button id="resetButton" type="button">Reset</button>
-        </div>
+          <div class="header-actions">
+            <button id="showHiddenButton" type="button" aria-pressed="false">Show hidden</button>
+            <button id="resetButton" type="button">Reset</button>
+          </div>
+        </header>
+
+        <section class="map-section" aria-labelledby="map-title">
+          <div class="map-header">
+            <div>
+              <h3 id="map-title">Map Context</h3>
+              <p>Use landmarks as decision anchors, not just pins.</p>
+            </div>
+            <div class="map-toggles" aria-label="Map layers">
+              <label><input class="layer-toggle" type="checkbox" value="center" checked> City center</label>
+              <label><input class="layer-toggle" type="checkbox" value="food" checked> Food</label>
+              <label><input class="layer-toggle" type="checkbox" value="trail" checked> Trails</label>
+              <label><input class="layer-toggle" type="checkbox" value="work" checked> Work</label>
+            </div>
+          </div>
+          <div id="mapCanvas" class="map-canvas" aria-label="Schematic San Jose apartment map"></div>
+        </section>
+
+        <section class="workflow-strip" aria-label="Shortlist workflow inspired by renter feedback">
+          <div>
+            <span>1</span>
+            <strong>Match</strong>
+            <p>Does it fit the brief fast?</p>
+          </div>
+          <div>
+            <span>2</span>
+            <strong>Verify</strong>
+            <p>Price, move-in, parking, photos.</p>
+          </div>
+          <div>
+            <span>3</span>
+            <strong>Decide</strong>
+            <p>Save, hide, tour, or apply.</p>
+          </div>
+        </section>
 
         <div id="cards" class="cards" aria-live="polite"></div>
       </section>
@@ -65,38 +135,95 @@
 
     <template id="listingCardTemplate">
       <article class="listing-card">
-        <div class="card-main">
-          <div class="score-badge"></div>
-          <div class="listing-copy">
-            <div class="listing-kicker"></div>
-            <h3></h3>
-            <p class="listing-address"></p>
-            <div class="facts-row"></div>
-          </div>
-          <button class="save-button" type="button" aria-pressed="false">Save</button>
+        <div class="listing-media">
+          <img class="listing-image" alt="">
+          <div class="media-badges"></div>
         </div>
 
-        <div class="reason-grid"></div>
+        <div class="listing-body">
+          <div class="card-main">
+            <div class="score-badge"></div>
+            <div class="listing-copy">
+              <div class="listing-kicker"></div>
+              <h3></h3>
+              <p class="listing-address"></p>
+            </div>
+            <div class="card-actions">
+              <button class="save-button" type="button" aria-pressed="false">Save</button>
+              <button class="hide-button" type="button" aria-pressed="false">Hide</button>
+            </div>
+          </div>
 
-        <div class="split-row">
-          <div>
-            <span>Fair split</span>
-            <strong class="split-copy"></strong>
+          <div class="match-bar">
+            <span class="match-copy"></span>
           </div>
-          <div>
-            <span>Watch</span>
-            <strong class="tradeoff-copy"></strong>
+
+          <div class="facts-row"></div>
+          <div class="reason-grid"></div>
+
+          <div class="trust-row">
+            <div>
+              <span>Verify</span>
+              <strong class="trust-copy"></strong>
+            </div>
+            <div>
+              <span>If hiding</span>
+              <select class="hide-reason">
+                <option value="">Choose reason</option>
+                <option>Too expensive all-in</option>
+                <option>Room too small</option>
+                <option>Parking unclear</option>
+                <option>Wrong move-in date</option>
+                <option>Not enough photos</option>
+                <option>Neighborhood mismatch</option>
+              </select>
+            </div>
           </div>
+
+          <div class="split-row">
+            <div>
+              <span>All-in estimate</span>
+              <strong class="all-in-copy"></strong>
+            </div>
+            <div>
+              <span>Fair split</span>
+              <strong class="split-copy"></strong>
+            </div>
+            <div>
+              <span>Watch</span>
+              <strong class="tradeoff-copy"></strong>
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <div>
+              <span>Rooms</span>
+              <strong class="rooms-copy"></strong>
+            </div>
+            <div>
+              <span>Move-in</span>
+              <strong class="move-copy"></strong>
+            </div>
+            <div>
+              <span>Parking</span>
+              <strong class="parking-copy"></strong>
+            </div>
+            <div>
+              <span>Near</span>
+              <strong class="near-copy"></strong>
+            </div>
+          </div>
+
+          <details>
+            <summary>What to ask next</summary>
+            <ul class="question-list"></ul>
+            <p class="detail-copy"></p>
+            <a class="source-link" href="#" target="_blank" rel="noreferrer">Open original listing</a>
+          </details>
         </div>
-
-        <details>
-          <summary>More detail</summary>
-          <p class="detail-copy"></p>
-          <a class="source-link" href="#" target="_blank" rel="noreferrer">Open original listing</a>
-        </details>
       </article>
     </template>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=20260530-2"></script>
   </body>
 </html>
